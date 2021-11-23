@@ -1,0 +1,5 @@
+apps:
+  - script: ./dist/service.js
+    instances: 2
+    exec_mode: cluster
+    name: xifi_pdoa_server_v_0.1.3.1
