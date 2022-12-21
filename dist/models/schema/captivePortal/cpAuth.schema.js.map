@@ -1,0 +1,1 @@
+{"version":3,"file":"cpAuth.schema.js","sourceRoot":"","sources":["../../../../src/models/schema/captivePortal/cpAuth.schema.ts"],"names":[],"mappings":";;;;;AACA,8CAAsB;AAST,QAAA,YAAY,GAAmB;IAC1C,MAAM,EAAE,aAAG,CAAC,MAAM,CAAC,EAAE,MAAM,EAAE,aAAG,CAAC,MAAM,EAAE,EAAE,CAAC;IAC5C,KAAK,EAAE,aAAG,CAAC,MAAM,CAAC;QAChB,YAAY,EAAE,aAAG,CAAC,MAAM,EAAE,CAAC,QAAQ,EAAE;KACtC,CAAC;CACH,CAAC"}

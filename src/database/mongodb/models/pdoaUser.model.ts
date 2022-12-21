@@ -15,7 +15,7 @@ export interface IPdoaUserDoc extends Document {
   modifiedOn?: Date;
   createdBy?: string;
   modifiedBy?: string;
-  
+
 }
 
 const pdoaUserSchema = new Schema({
@@ -35,19 +35,19 @@ const pdoaUserSchema = new Schema({
   },
   emailId: {
     type: String,
-    required: true,
+    // required: true,
   },
   validFrom: {
     type: Date,
-    required: true,
+    // required: true,
   },
   validTo: {
     type: Date,
-    required: true,
+    // required: true,
   },
   passwordExpiryDate: {
     type: Date,
-    required: true,
+    // required: true,
   },
   status: {
     type: String,
@@ -65,7 +65,7 @@ const pdoaUserSchema = new Schema({
   modifiedBy: {
     type: String,
   }
-}).index({ pdoaId: 1 }, { unique: true });
+});
 
 export const PdoaUserModel = model<IPdoaUserDoc>(
   "PdoaUser",

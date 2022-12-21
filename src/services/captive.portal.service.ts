@@ -24,9 +24,9 @@ var PDOA_SUCCESS_REDIRECT_PAGE = process.env.XIFI_LAUNCH_URL;
 
 export class CaptivePortalService {
   railTelPdoaService: RailtelPdoaDataService;
-  pdoaConfigRepository : PdoaConfigRepository;
-  apControllerConfigRepository : ApControllerConfigRepository;
-  appProviderRepository : AppProviderRepository;
+  pdoaConfigRepository: PdoaConfigRepository;
+  apControllerConfigRepository: ApControllerConfigRepository;
+  appProviderRepository: AppProviderRepository;
   constructor() {
     this.railTelPdoaService = new RailtelPdoaDataService();
     this.pdoaConfigRepository = new PdoaConfigRepository();
@@ -36,12 +36,13 @@ export class CaptivePortalService {
   public async cpAuthentication(waniapptoken: string, pdoaId?: string) {
     try {
       let serviceResponse = new ServiceResponse();
-
+      console.log("START")
       logger.info("handleCPURL, waniapptoken:" + waniapptoken);
       waniapptoken = waniapptoken.split(" ").join("+");
       // get app provider id
       let appProviderId = waniapptoken.substring(0, waniapptoken.indexOf("|"));
       let requestPacket = waniapptoken.substring(waniapptoken.indexOf("|") + 1);
+      console.log("pmwani/providerId", appProviderId, requestPacket)
 
       if (
         appProviderId == null ||
@@ -63,6 +64,8 @@ export class CaptivePortalService {
         throw new HTTP404Error(errorMessage);
       }
       let pdoaConfig = await this.pdoaConfigRepository.findOne(pdoaId);
+      console.log("pdoConfig", pdoaConfig)
+
       let keyExp = null;
       if (pdoaConfig) {
         PDOA_ID = pdoaConfig.pdoaId;
@@ -77,6 +80,7 @@ export class CaptivePortalService {
       //   AppProviderRepository
       // );
       let appProvider = await this.appProviderRepository.findOne(appProviderId);
+      console.log("appProvider", appProvider)
 
       let authUrl = null;
 
@@ -91,11 +95,13 @@ export class CaptivePortalService {
         logger.error(errorMessage);
         throw new HTTP404Error(errorMessage);
       }
-
+      console.log("buffer start", requestPacket)
       var bufferFrom64 = Buffer.from(requestPacket, "base64");
+      console.log("buffer end", bufferFrom64)
       var waniPdoaToken = "";
 
       if (process.env.RSA_CHUNKS && process.env.RSA_CHUNKS == "true") {
+        console.log("in if RSA CHUNK")
         let encryptedWaniAppToken = this.chunksPrivateEncrypt(
           waniapptoken,
           PDOA_PRIVATE_KEY,
@@ -106,7 +112,11 @@ export class CaptivePortalService {
         );
         waniPdoaToken =
           PDOA_ID + "|" + keyExp + "|" + base64EncryptedWaniAppToken;
+        console.log("if waniPdoaToken", waniPdoaToken)
+
       } else {
+        console.log("else if RSA CHUNK")
+
         let encryptedWaniAppToken = this.privateEncrypt(
           bufferFrom64,
           PDOA_PRIVATE_KEY,
@@ -117,12 +127,15 @@ export class CaptivePortalService {
         );
         waniPdoaToken =
           PDOA_ID + "|" + keyExp + "|" + base64EncryptedWaniAppToken;
+        console.log("else waniPdoaToken", waniPdoaToken)
+
       }
 
       var authURLWithWaniApptoken = authUrl + "?wanipdoatoken=" + waniPdoaToken;
+      console.log("authURL : ", authURLWithWaniApptoken)
       logger.info(
         "About to send request to auth server with url:" +
-          authURLWithWaniApptoken
+        authURLWithWaniApptoken
       );
       const response = await request(authURLWithWaniApptoken);
       let appProviderResponseObject: {
@@ -172,6 +185,7 @@ export class CaptivePortalService {
         logger.error(appProviderResponseObject.errors.join(","));
         throw new HTTP400Error(appProviderResponseObject.errors[0]);
       }
+      console.log(188, serviceResponse)
       return serviceResponse;
     } catch (error) {
       logger.error(error.message);
@@ -219,7 +233,7 @@ export class CaptivePortalService {
     //   ApControllerConfigRepository
     // );
     const apControllerConfig = await this.apControllerConfigRepository.find();
-    if (apControllerConfig.length < 0 || apControllerConfig[0].apiBaseUrl===undefined) {
+    if (apControllerConfig.length < 0 || apControllerConfig[0].apiBaseUrl === undefined) {
       serviceResponse.errors.push("No ApControllerConfig found!");
       return serviceResponse;
     }

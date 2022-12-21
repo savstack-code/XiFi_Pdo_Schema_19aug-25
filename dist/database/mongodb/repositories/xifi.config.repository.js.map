@@ -1,0 +1,1 @@
+{"version":3,"file":"xifi.config.repository.js","sourceRoot":"","sources":["../../../../src/database/mongodb/repositories/xifi.config.repository.ts"],"names":[],"mappings":";;AAAA,iEAA6D;AAE7D,MAAa,oBAAoB;IAAjC;QACI,SAAI,GAAG,GAAG,EAAE;YACR,OAAO,kCAAe,CAAC,IAAI,CAAC,EAAE,CAAC,CAAC;QAClC,CAAC,CAAC;IACR,CAAC;CAAA;AAJD,oDAIC"}
